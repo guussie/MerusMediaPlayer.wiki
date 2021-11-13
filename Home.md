@@ -47,7 +47,7 @@ Once booted, you should see this computer on your network and you will be able t
 
 Run the first configuration and configure as appropriate:
 
-     sudo rasps-config
+     sudo raspi-config
 
 Don't forget to expand the file system and to change your password as a minimum, then reboot the RPi.
 
@@ -69,21 +69,67 @@ Now test if the sound card is working:
 
 You should hear white noise coming from both speakers. Quit though control-C.
 
+The last step to get the Raspberry Pi ready for installing the software is to update the OS:
+
+     sudo apt-get update
+     sudo apt-get upgrade
+
+Download and install mplayer, mpd and mpc:
+
+     sudo apt-get install mplayer mpd mpc
+
+We need to configure mpd:
+
+     sudo nano /etc/mpd.conf
+
+change the line:
+
+     format “44100:16:2″ # optional
+
+to:
+
+     #format “44100:16:2″ # optional
+
+Uncomment group and change group name:
+
+     group “audio”
+
+Change binding:
+
+     bind_to_address "any"
+
+Uncomment auto_update:
+
+     #auto_update "yes"
+
+Change alsa settings to:
+
+     audio_output {
+        type "alsa"
+        name "My ALSA Device"
+        device "hw:0,0" # optional (this gives access to the USB audio)
+        # format "44100:16:2" # optional
+        # mixer_device "default" # optional
+        # mixer_control "PCM" # optional
+        # mixer_index "0" # optional
+
+ctrl + x and enter to save.
+
+Now, we will restart mpd. Type:
+
+     sudo /etc/init.d/mpd restart
+
+Install the Java sdk appropriate for the Raspberry Pi Zero:
+
+     sudo apt-get install openjdk-8-jdk
+     
 Now copy the MediaPlayer directory to the RPI, using the scp (safe copy) command:
 
       scp -r /local/directory pi@raspberrypi.local:/remote/directory
 
 If your folders contain spaces, make sure to write the path between ""
 
-Download and install mpd and mpc
-
-     sudo apt-get install mpd mpc
-
-Install the Java sdk appropriate for the Raspberry Pi Zero:
-
-     sudo apt-get install openjdk-8-jdk
-     
-Now configure the MediaPlayer:
+Configure the MediaPlayer:
 
      cd
      cd mediaplayer/scripts/systemd
@@ -123,18 +169,17 @@ Ctrl-x, y, enter.
 Enable the media player service:
 
      sudo systemctl enable mediaplayer.service
-     sudo systemctl start mediaplayer.service
 
 Now edit the properties. Type:
 
      cd ..
      sudo nano app.properties
 
-Change the mediaplayer_friendly_name from Default to Classik (or another name of your choice).
+Change the mediaplayer_friendly_name from Default to your preferred name.
 
 Change mediaplayer_enable_avTransport from true to false.
 
-Change web server port to 80:
+Change web server port to 80 (not obligatory):
 
      web_server_port=80
 
@@ -144,4 +189,5 @@ Start the MediaPlayer service:
 
      sudo systemctl start mediaplayer.service
 
+The MediaPlayer should now be visible through Linn Kazoo or other control point software.
 
