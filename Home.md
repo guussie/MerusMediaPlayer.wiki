@@ -117,7 +117,7 @@ ctrl + x and enter to save.
 
 Now, we will restart mpd. Type:
 
-     sudo /etc/init.d/mpd restart
+     sudo systemctl restart mpd
 
 Install the Java sdk appropriate for the Raspberry Pi Zero:
 
@@ -129,7 +129,7 @@ Now copy the MediaPlayer directory to the RPI, using the scp (safe copy) command
 
 If your folders contain spaces, make sure to write the path between ""
 
-Configure the MediaPlayer:
+Configure the MediaPlayer for auto start:
 
      cd
      cd mediaplayer/scripts/systemd
