@@ -191,3 +191,92 @@ Start the MediaPlayer service:
 
 The MediaPlayer should now be visible through Linn Kazoo or other control point software.
 
+###Roon
+
+Alternatively, the Raspberry Pi Zero W can be configured to work with Roon. In that case the MediaPlayer is not required. However, the Roon Bridge software does not work directly with the Raspberry Pi Zero because it requires armv6. Therefore we need to set up SqueezeLite on the Pi. This way Roon can be configured to work with the Raspberry Pi. The same method will also work for older Raspberry Pi models.
+
+Here is the tutorial that worked for me: [SqueezeLite Installation](http://www.gerrelt.nl/RaspberryPi/wordpress/tutorial-installing-squeezelite-player-on-raspbian/). The below instructions are from this tutorial:
+
+     cd
+     mkdir squeezelite
+     cd squeezelite
+     wget -O squeezelite-armv6hf.tar.gz http://www.gerrelt.nl/RaspberryPi/squeezelite_ralph/squeezelite-armv6hf.tar.gz
+     tar -zxvf squeezelite-armv6hf.tar.gz
+     mv squeezelite squeezelite-armv6hf
+
+(for newest version see: https://sourceforge.net/projects/lmsclients/files/squeezelite/linux
+example url for a version directly from Ralphy sourceforge:
+https://sourceforge.net/projects/lmsclients/files/squeezelite/linux/squeezelite-1.9.8.1294-armhf.tar.gz)
+
+     sudo mv squeezelite-armv6hf /usr/bin
+     sudo chmod a+x /usr/bin/squeezelite-armv6hf
+
+List available sound cards:
+
+     sudo /usr/bin/squeezelite-armv6hf -l
+
+The Merus sound card should be the default.
+
+##Starting Squeezelite at startup:
+
+     cd /etc/systemd/system
+     sudo nano seueezelite.service
+
+Enter the following code:
+
+     [Unit]
+     Description=Squeezelite LMS player
+     After=network.target
+     
+     [Service]
+     Type=forking
+     ExecStart=/etc/init.d/squeezelite start
+     ExecStop=/etc/init.d/squeezelite stop
+     PIDFile=/var/run/squeezelite-armv6hf.pid
+     
+     [Install]
+     WantedBy=multi-user.target
+
+And save (Ctrl-X).
+
+(Instructions again by Gerrelt.nl)
+
+     cd /home/pi/squeezelite
+     sudo wget http://www.gerrelt.nl/RaspberryPi/squeezelite_settings.sh
+     sudo mv squeezelite_settings.sh /usr/local/bin
+     sudo chmod a+x /usr/local/bin/squeezelite_settings.sh
+      
+     sudo wget http://www.gerrelt.nl/RaspberryPi/squeezelitehf.sh
+     sudo mv squeezelitehf.sh /etc/init.d/squeezelite
+     sudo chmod a+x /etc/init.d/squeezelite
+      
+     sudo wget http://www.gerrelt.nl/RaspberryPi/squeezelite.service
+     sudo mv squeezelite.service /etc/systemd/system
+     sudo systemctl enable squeezelite.service 
+     cd /home/pi
+
+Now change the settings for Squeezelite and make it work with the Merus card:
+
+     sudo nano /usr/local/bin/squeezelite_settings.sh
+
+Look for the line that starts with SL_SOUNDCARD and amend it to look like this:
+
+     SL_SOUNDCARD="sysdefault:CARD=sndrpimerusamp"
+
+Look for the line that starts with SL_NAME and amend it to look like this:
+
+     SL_NAME="MyRoom"
+
+Change the name to whatever takes your fancy.
+
+## Add AirPlay through Shairport
+
+(From [Infineon Merus HAT](https://www.infineon.com/dgdl/Infineon-KIT_40W_AMP_HAT_ZW-UserManual-v01_00-EN.pdf?fileId=5546d4626eab8fbf016eef8084096be6))
+
+     cd
+     sudo apt-get install shairport-sync
+
+The Raspberry Pi host name as set through raspi-config will be advertised as an AirPlay target.
+
+
+
