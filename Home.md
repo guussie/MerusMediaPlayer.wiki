@@ -191,7 +191,7 @@ Start the MediaPlayer service:
 
 The MediaPlayer should now be visible through Linn Kazoo or other control point software.
 
-# Roon
+# Roon - Raspberry Pi Zero W
 
 Alternatively, the Raspberry Pi Zero W can be configured to work with Roon. In that case the MediaPlayer is not required. However, the Roon Bridge software does not work directly with the Raspberry Pi Zero because it requires armv6. Therefore we need to set up SqueezeLite on the Pi. This way Roon can be configured to work with the Raspberry Pi. The same method will also work for older Raspberry Pi models.
 
@@ -294,6 +294,20 @@ Open Roon, go to Settings, Find Audio.
 In Audio, find the Squeezelite instance(s) and adjust them to your liking, such as assigning a name to it/them.
 
 
+# Roon - Raspberry Pi Zero 2 W
+
+The newer Raspberry Pi Zero 2 supports the Roon Bridge software and this lso allows multi-room by Roon.
+
+Source: [Installing Roon on Linux](https://help.roonlabs.com/portal/en/kb/articles/linux-install#Overview)
+
+Roon Bridge armv7hf 
+
+     curl -O http://download.roonlabs.com/builds/roonbridge-installer-linuxarmv7hf.sh
+     chmod +x roonbridge-installer-linuxarmv7hf.sh
+     sudo ./roonbridge-installer-linuxarmv7hf.sh
+
+
+***
 
 Here follows the code for several files, just in case the quoted link disappears:
 
