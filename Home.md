@@ -302,7 +302,7 @@ Source: [Installing Roon on Linux](https://help.roonlabs.com/portal/en/kb/articl
 
 Roon Bridge armv7hf 
 
-     curl -O http://download.roonlabs.com/builds/roonbridge-installer-linuxarmv7hf.sh
+     curl -O https://download.roonlabs.net/builds/roonbridge-installer-linuxarmv7hf.sh
      chmod +x roonbridge-installer-linuxarmv7hf.sh
      sudo ./roonbridge-installer-linuxarmv7hf.sh
 
